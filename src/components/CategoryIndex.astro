@@ -1,0 +1,41 @@
+---
+/*
+ * This file is part of Elpan software.
+ *
+ * (c) PT Elpan Solusi Digital <https://elpan.io>
+ *
+ * For the full copyright and license information, please view the LICENSE file
+ * that was distributed with this source code.
+ */
+
+// A group's page (its index.mdx): a card for each page and group in it, in
+// the sidebar's order, with its description.
+import {getCollection} from 'astro:content';
+import {CardGrid, LinkCard} from '@astrojs/starlight/components';
+
+const dir = Astro.locals.starlightRoute.entry.id;
+const categories = import.meta.glob<{label: string; position?: number}>(
+  '/src/content/docs/**/_category_.json',
+  {eager: true, import: 'default'},
+);
+const position = (id: string) =>
+  categories[`/src/content/docs/${id}/_category_.json`]?.position ?? Infinity;
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// LinkCard puts the description in as HTML: a placeholder such as
+// `provider.<server hostname>` would vanish as an unknown tag.
+const escape = (s?: string) => s?.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const children = (await getCollection('docs'))
+  .filter((e) => e.id.startsWith(dir + '/') && !e.id.slice(dir.length + 1).includes('/'))
+  .map((e) => ({
+    href: base + e.id + '/',
+    title: e.data.title,
+    description: escape(e.data.description),
+    rank: /\/index\.mdx?$/.test(e.filePath ?? '') ? position(e.id) : (e.data.sidebar.order ?? Infinity),
+  }))
+  .sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title));
+---
+
+<CardGrid>
+  {children.map((c) => <LinkCard title={c.title} description={c.description} href={c.href} />)}
+</CardGrid>

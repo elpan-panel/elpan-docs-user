@@ -1,0 +1,10 @@
+# Dependencies
+/node_modules
+
+# Build output and Astro's generated files
+/build
+/.astro
+
+# Misc
+.DS_Store
+npm-debug.log*

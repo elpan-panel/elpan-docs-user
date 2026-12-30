@@ -1,0 +1,194 @@
+---
+/*
+ * This file is part of Elpan software.
+ *
+ * (c) PT Elpan Solusi Digital <https://elpan.io>
+ *
+ * For the full copyright and license information, please view the LICENSE file
+ * that was distributed with this source code.
+ */
+
+// One level of the sidebar. It follows Starlight's SidebarSublist.astro
+// (MIT, (c) 2023 Astro contributors), except for a section with an index
+// page: src/plugins/sidebar.mjs marks that page's entry (data-section-index),
+// and it is drawn as the section's name, a link, instead of as an entry of
+// its own. The arrow beside the name opens and closes the section.
+import {Badge, Icon} from '@astrojs/starlight/components';
+import SidebarRestorePoint from '@astrojs/starlight/components/SidebarRestorePoint.astro';
+import type {StarlightRouteData} from '@astrojs/starlight/route-data';
+
+type Entry = StarlightRouteData['sidebar'][number];
+type Link = Extract<Entry, {type: 'link'}>;
+
+interface Props {
+  sublist: Entry[];
+  nested?: boolean;
+}
+
+const {sublist, nested} = Astro.props;
+
+const isIndex = (entry: Entry): entry is Link =>
+  entry.type === 'link' && 'data-section-index' in entry.attrs;
+const hasCurrent = (entry: Entry): boolean =>
+  entry.type === 'link' ? entry.isCurrent : entry.entries.some(hasCurrent);
+
+const items = sublist.map((entry) => ({
+  entry,
+  index: entry.type === 'group' ? entry.entries.find(isIndex) : undefined,
+}));
+---
+
+<ul class:list={{'top-level': !nested}}>
+  {items.map(({entry, index}) => <li>
+    {entry.type === 'link' ? (
+      <a
+        href={entry.href}
+        aria-current={entry.isCurrent ? 'page' : undefined}
+        class:list={[{large: !nested}, entry.attrs.class]}
+        {...entry.attrs}
+      >
+        <span>{entry.label}</span>
+        {entry.badge && (
+          <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />
+        )}
+      </a>
+    ) : (
+      <details open={hasCurrent(entry) || !entry.collapsed}>
+        <summary class:list={{'has-link': index}}>
+          {index ? (
+            <a
+              href={index.href}
+              aria-current={index.isCurrent ? 'page' : undefined}
+              class="large section-link"
+            >{entry.label}</a>
+          ) : (
+            <span class="large">{entry.label}</span>
+          )}
+          <span class="toggle"><Icon name="right-caret" class="caret" size="1.25rem" /></span>
+        </summary>
+        <SidebarRestorePoint />
+        <Astro.self sublist={entry.entries.filter((child) => !isIndex(child))} nested />
+      </details>
+    )}
+  </li>)}
+</ul>
+
+<style>
+  @layer starlight.core {
+    ul {
+      --sl-sidebar-item-padding-inline: 0.5rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      overflow-wrap: anywhere;
+    }
+
+    ul ul li {
+      margin-inline-start: var(--sl-sidebar-item-padding-inline);
+      border-inline-start: 1px solid var(--sl-color-hairline-light);
+      padding-inline-start: var(--sl-sidebar-item-padding-inline);
+    }
+
+    .top-level > li + li {
+      margin-top: 0.75rem;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.2em var(--sl-sidebar-item-padding-inline);
+      line-height: 1.4;
+      cursor: pointer;
+      user-select: none;
+    }
+    summary::marker,
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* The name and the arrow share the row, each a target of its own. */
+    summary.has-link {
+      align-items: stretch;
+      padding: 0;
+    }
+    .section-link {
+      flex: 1;
+      min-width: 0;
+    }
+    .toggle {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .has-link .toggle {
+      padding-inline: var(--sl-sidebar-item-padding-inline);
+      border-radius: 0.25rem;
+    }
+    .has-link .toggle:hover {
+      background-color: var(--sl-color-gray-6);
+    }
+
+    .caret {
+      transition: transform 0.2s ease-in-out;
+      flex-shrink: 0;
+    }
+    :global([dir='rtl']) .caret {
+      transform: rotateZ(180deg);
+    }
+    [open] > summary .caret {
+      transform: rotateZ(90deg);
+    }
+
+    a {
+      display: block;
+      border-radius: 0.25rem;
+      text-decoration: none;
+      color: var(--sl-color-gray-2);
+      padding: 0.3em var(--sl-sidebar-item-padding-inline);
+      line-height: 1.4;
+    }
+
+    a:hover,
+    a:focus {
+      color: var(--sl-color-white);
+    }
+
+    a > *:not(:last-child) {
+      margin-inline-end: 0.25em;
+    }
+
+    @media (min-width: 50rem) {
+      .top-level > li + li {
+        margin-top: 0.5rem;
+      }
+      a {
+        font-size: var(--sl-text-sm);
+      }
+    }
+
+    .large {
+      font-size: var(--sl-text-lg);
+      font-weight: 600;
+      color: var(--sl-color-white);
+    }
+    a.section-link {
+      padding-block: 0.2em;
+    }
+    @media (min-width: 50rem) {
+      .large {
+        font-size: var(--sl-text-base);
+      }
+    }
+
+    [aria-current='page'],
+    [aria-current='page']:hover,
+    [aria-current='page']:focus {
+      font-weight: 600;
+      color: var(--sl-color-text-invert);
+      background-color: var(--sl-color-text-accent);
+    }
+  }
+</style>

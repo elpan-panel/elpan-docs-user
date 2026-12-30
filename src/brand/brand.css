@@ -1,0 +1,25 @@
+/*
+ * This file is part of Elpan software.
+ *
+ * (c) PT Elpan Solusi Digital <https://elpan.io>
+ *
+ * For the full copyright and license information, please view the LICENSE file
+ * that was distributed with this source code.
+ */
+
+/*
+ * The brand's styles, loaded after Starlight's own. Empty: the site looks
+ * like Starlight. To restyle it, set Starlight's custom properties, e.g.
+ *
+ *   :root {
+ *     --sl-font: 'Inter', sans-serif;
+ *     --sl-color-accent-low: #1e1b4b;
+ *     --sl-color-accent: #4f46e5;
+ *     --sl-color-accent-high: #c7d2fe;
+ *   }
+ *   :root[data-theme='light'] {
+ *     --sl-color-accent: #4338ca;
+ *   }
+ *
+ * (the full list: node_modules/@astrojs/starlight/style/props.css).
+ */

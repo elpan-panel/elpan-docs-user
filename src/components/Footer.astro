@@ -1,0 +1,31 @@
+---
+/*
+ * This file is part of Elpan software.
+ *
+ * (c) PT Elpan Solusi Digital <https://elpan.io>
+ *
+ * For the full copyright and license information, please view the LICENSE file
+ * that was distributed with this source code.
+ */
+
+// Starlight's footer and the credit the licence asks for (LICENSE, CC BY 4.0).
+// A white-labeled copy keeps this line, or gives the same credit elsewhere.
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default><slot /></Default>
+<p class="docs-credit">
+  Based on the <a href="https://elpan.io/">Elpan</a> documentation by PT Elpan Solusi Digital,
+  licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+</p>
+
+<style>
+  .docs-credit {
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+  .docs-credit a {
+    color: inherit;
+  }
+</style>
