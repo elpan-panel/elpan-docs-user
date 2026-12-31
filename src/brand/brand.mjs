@@ -9,18 +9,24 @@
 
 // The brand of this documentation site: everything a white-labeled copy
 // changes is in this directory (README.md, "White-labeling"). Paths are
-// relative to this directory.
+// relative to this directory. Beside this file there may be a theme.json, the
+// theme your control panel exports: the site takes its name, logo, favicon
+// and accent colour from it, and its screenshots the whole look. What is set
+// here wins over it.
 export default {
-  // The site's name: in the header and after every page's title.
-  title: 'Domain user docs',
+  // The site's name: in the header and after every page's title. Without one
+  // it is "Domain user docs", after the name in theme.json when there is one.
+  title: undefined,
   description: 'Sign in, keep your sign-in safe, and use your email, calendar, contacts and apps',
 
-  // A logo in the header, beside the title or instead of it:
+  // A logo in the header, beside the title or instead of it; without one,
+  // theme.json's:
   //   logo: {light: './logo.svg', dark: './logo-dark.svg', alt: 'Bromo Hosting', replacesTitle: true},
   logo: undefined,
 
-  // In public/ (served as is).
-  favicon: '/favicon.svg',
+  // In public/ (served as is); without one, theme.json's logo, or
+  // /favicon.svg.
+  favicon: undefined,
 
   // Icon links in the header (Starlight's `social` option):
   //   social: [{icon: 'external', label: 'Bromo Hosting', href: 'https://bromo.test/'}],

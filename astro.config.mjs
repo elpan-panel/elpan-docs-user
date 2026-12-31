@@ -27,16 +27,20 @@ import {codeWrap} from './src/plugins/code-wrap.mjs';
 import {docLinks} from './src/plugins/doc-links.mjs';
 import {mermaidBlocks} from './src/plugins/mermaid.mjs';
 import {sidebar} from './src/plugins/sidebar.mjs';
+import {siteTheme} from './theme/brand-theme.mjs';
+import {screenClasses, screenPairs} from './theme/screen-images.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const contentDir = path.join(root, 'src/content/docs');
 const brandDir = path.resolve(root, process.env.DOCS_BRAND || 'src/brand');
 const brand = (await import(pathToFileURL(path.join(brandDir, 'brand.mjs')).href)).default;
 const base = ('/' + (process.env.DOCS_BASE || '/').replace(/^\/+|\/+$/g, '') + '/').replace(/^\/\/$/, '/');
+// What brand.mjs leaves out comes from the brand's theme.json (README.md).
+const theme = await siteTheme({brandDir, brand, set: 'Domain user docs', base});
 
 // A brand's paths are relative to its directory.
 const fromBrand = (p) => (p ? path.join(brandDir, p) : p);
-const logo = brand.logo && {
+const logo = !brand.logo ? theme.logo : {
   ...brand.logo,
   ...(brand.logo.src && {src: fromBrand(brand.logo.src)}),
   ...(brand.logo.light && {light: fromBrand(brand.logo.light), dark: fromBrand(brand.logo.dark)}),
@@ -59,22 +63,25 @@ export default defineConfig({
   build: {format: 'directory'},
   markdown: {
     processor: satteri({
+      mdastPlugins: [screenPairs()],
       hastPlugins: [
         docLinks({base, contentDir, docSets: brand.docSets ?? {}}),
         mermaidBlocks(),
         codeWrap(),
+        screenClasses(),
       ],
     }),
   },
   integrations: [
+    ...theme.integrations,
     starlight({
-      title: brand.title,
+      title: theme.title,
       description: brand.description,
       logo,
-      favicon: brand.favicon ?? '/favicon.svg',
+      favicon: theme.favicon,
       social: brand.social ?? [],
-      head: brand.head ?? [],
-      customCss: [path.join(brandDir, 'brand.css')],
+      head: [...theme.head, ...(brand.head ?? [])],
+      customCss: [...theme.css, path.join(brandDir, 'brand.css')],
       // Code blocks (Expressive Code's options: themes, styleOverrides).
       expressiveCode: brand.expressiveCode,
       components: {

@@ -1,0 +1,16 @@
+Copyright (c) PT Elpan Solusi Digital <https://elpan.io>. All rights reserved.
+
+The files in this directory are part of the Elpan control panel: pages saved
+from it, their styles, icons and images, and its colour rules. They are not
+covered by the licence of the documentation (CC BY 4.0, ../LICENSE).
+
+You may use, copy and change them only to build this documentation, or a
+version of it that you made, into a website, and you may publish the
+screenshots that the build draws from them as part of that website. A copy or
+fork of this repository may contain them, with this file. No other use is
+permitted, and no other right is granted.
+
+The fonts in assets/ (Geist and Geist Mono) are under the SIL Open Font
+License 1.1 (OFL.txt).
+
+THE FILES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

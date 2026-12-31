@@ -5,6 +5,9 @@
 /build
 /.astro
 
+# Screenshots drawn from panel/screens/ (theme/screens.mjs)
+/src/assets/screens/rendered
+
 # Misc
 .DS_Store
 npm-debug.log*

@@ -5,9 +5,10 @@
   "license": "CC-BY-4.0",
   "type": "module",
   "scripts": {
-    "dev": "astro dev --host",
-    "start": "astro dev --host",
-    "build": "astro build",
+    "screens": "node theme/screens.mjs",
+    "dev": "npm run screens && astro dev --host",
+    "start": "npm run dev",
+    "build": "npm run screens && astro build",
     "preview": "astro preview --host",
     "check": "astro check"
   },
@@ -16,6 +17,7 @@
     "@astrojs/starlight": "^0.43.3",
     "astro": "^7.5.2",
     "mermaid": "^13.0.0",
+    "playwright": "1.63.0",
     "satteri": "^0.11.7",
     "sharp": "^0.35.6",
     "starlight-links-validator": "^0.27.2"

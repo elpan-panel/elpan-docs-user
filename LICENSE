@@ -10,6 +10,9 @@ A white-labeled copy gives the credit with the footer line the site shows
 by default ("Based on the Elpan documentation, licensed under CC BY 4.0");
 keep it, or give the same credit in another reasonable way.
 
+The files in panel/ are part of the Elpan control panel and are not covered by
+this licence. panel/LICENSE says what you may do with them.
+
 The licence covers copyright only. The Elpan name and logos are trademarks
 of PT Elpan Solusi Digital and are not licensed by it (section 2(b)(2)).
 

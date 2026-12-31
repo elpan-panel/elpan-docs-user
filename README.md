@@ -58,11 +58,31 @@ Everything that makes up the brand is in `src/brand/`:
 
 | File | What |
 | --- | --- |
+| `theme.json` | your theme, the file the control panel exports: the site's name, logo, favicon and accent colour, and the look of the screenshots (below) |
+| `fonts/` | the fonts the theme names, when they are not the panel's standard ones (below) |
 | `brand.mjs` | the site's title, the header's logo and links, the favicon, `<head>` tags, where the other documentation sets are (`docSets`), and Starlight components to replace with your own |
 | `brand.css` | your styles, loaded after Starlight's own: its `--sl-*` custom properties (colours, fonts) or anything else |
 | `public/` | files served as they are: the favicon, a logo |
 
-The repository's own brand is Starlight's default look with no logo.
+The repository's own brand is Starlight's default look with no logo, theme or
+fonts.
+
+**The theme.** One file gives the control panel and these docs the same look.
+Export it from the panel (`elpanctl provider theme show server --format=json >
+theme.json`) and put it here. What `brand.mjs` and `brand.css` set wins over
+it. A theme without a name shows no images, as in the panel.
+
+A theme can name a font that is not one of the panel's standard ones. Copy its
+directory (`font.json` and the `.woff2` files) from the server's
+`/usr/lib/elpan/fonts/fonts.d/elpan/` into `fonts/`; without it the build warns and uses the
+standard font.
+
+**The screenshots.** A page's screenshots of the panel are not images in this
+repository but saved pages, in `panel/screens/`. The build draws them in your
+theme, light and dark, with Chromium, which it needs only when there are any.
+Install it once: `npx playwright install chromium`. The files in `panel/` are
+not under CC BY 4.0: you may use them to build and publish these docs, not
+for anything else ([panel/LICENSE](panel/LICENSE)).
 
 **The other documentation sets.** A page links into the account docs with a `docset:` link, which goes to the set's URL in `brand.mjs`'s
 `docSets`. Point them at your own copies of those sets, or remove a set you
